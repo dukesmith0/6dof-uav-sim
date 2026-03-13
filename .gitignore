@@ -1,0 +1,39 @@
+# MATLAB
+*.asv
+*.m~
+*.mex*
+*.mlappinstall
+*.mltbx
+slprj/
+*.slxc
+*.autosave
+
+# Simulink cache
+*.slxc
+*.slxp
+
+# MATLAB code generation
+codegen/
+
+# Data files (keep .mat templates, ignore large results)
+data/results/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+*.swp
+*.swo
+
+# Claude
+.claude/
+CLAUDE.md
+
+# Vibe dev context
+.vibe/
+
+# PDFs (copyrighted textbooks)
+*.pdf
