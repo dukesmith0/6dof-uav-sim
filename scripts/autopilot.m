@@ -27,7 +27,7 @@ function controlFunc = autopilot(trimState, params, commands)
     commands.altitudeCmd = normalizeCmd(commands.altitudeCmd);
     commands.headingCmd  = normalizeCmd(commands.headingCmd);
 
-    %% PID gains — tuned for this aircraft at V=18 m/s
+    %% PID gains  - tuned for this aircraft at V=18 m/s
     % Inner loops: pitch rate (q) and roll rate (p)
     gains.qRate.Kp = -0.8;
     gains.qRate.Ki = -0.3;
@@ -106,6 +106,15 @@ function controlFunc = autopilot(trimState, params, commands)
     filteredAltCmd = params.alt0;
     filteredHdgCmd = 0;
 
+    %% Actuator model  - first-order lag with rate limiting
+    % Models servo dynamics: surfaces cannot move faster than maxRate [rad/s]
+    % and respond with time constant tauActuator [s]
+    tauActuator = 0.05;           % 50ms servo time constant
+    maxRate = deg2rad(150);       % 150 deg/s max servo rate (typical small UAV)
+    actDe = trimState.de;         % initialize at trim position
+    actDa = 0;
+    actDr = 0;
+
     %% Return closure
     controlFunc = @controlLoop;
 
@@ -174,12 +183,30 @@ function controlFunc = autopilot(trimState, params, commands)
         thrust = trimThrust + thrustDelta;
         thrust = max(params.T_idle, min(params.T_max, thrust));
 
-        %% Build output struct
-        controls.de     = de;
-        controls.da     = da;
-        controls.dr     = 0;       % no yaw damper yet
+        %% Actuator dynamics  - rate-limited first-order lag
+        actDe = actuate(actDe, de, dt);
+        actDa = actuate(actDa, da, dt);
+        actDr = actuate(actDr, 0, dt);
+
+        %% Build output struct (post-actuator surface positions)
+        controls.de     = actDe;
+        controls.da     = actDa;
+        controls.dr     = actDr;
         controls.thrust = thrust;
 
+        % Pre-actuator PID commands (for diagnostics/plotting)
+        controls.de_cmd = de;
+        controls.da_cmd = da;
+        controls.dr_cmd = 0;
+
+    end
+
+    function pos = actuate(pos, cmd, dt)
+    % actuate  First-order servo with rate limiting.
+        err = cmd - pos;
+        rate = err / tauActuator;
+        rate = max(-maxRate, min(maxRate, rate));
+        pos = pos + rate * dt;
     end
 
 end

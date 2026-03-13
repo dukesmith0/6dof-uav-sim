@@ -8,7 +8,7 @@ projRoot = fileparts(fileparts(mfilename('fullpath')));
 addpath(fullfile(projRoot, "scripts"));
 run(fullfile(projRoot, "scripts", "init_params.m"));
 
-%% Test 1: Hold trim — autopilot should maintain steady state
+%% Test 1: Hold trim  - autopilot should maintain steady state
 trimState = trim_solver(params, params.U0, params.alt0);
 
 commands.altitudeCmd = params.alt0;
@@ -26,7 +26,7 @@ assert(pitchDrift < 1.0, "Pitch drift too large during trim hold: %.4f deg", pit
 assert(altDrift < 2.0, "Altitude drift too large during trim hold: %.2f m", altDrift);
 fprintf("  PASS: Autopilot holds trim\n");
 
-%% Test 2: Altitude step +20m — check pitch response and settling
+%% Test 2: Altitude step +20m  - check pitch response and settling
 clear trimState controlFunc results;
 run(fullfile(projRoot, "scripts", "init_params.m"));
 trimState = trim_solver(params, params.U0, params.alt0);

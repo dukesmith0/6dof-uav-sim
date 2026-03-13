@@ -29,9 +29,9 @@ psiMax = max(abs(rad2deg(results.psi)));
 fprintf("Max roll: %.4f deg, Max yaw: %.4f deg\n", phiMax, psiMax);
 
 %% Assertions
-assert(pitchDrift < 0.1, "Pitch drift > 0.1 deg — trim not holding");
-assert(altDrift < 2.0, "Altitude drift > 2m — trim not holding");
-assert(vDrift < 0.5, "Airspeed drift > 0.5 m/s — trim not holding");
+assert(pitchDrift < 0.1, "Pitch drift > 0.1 deg  - trim not holding");
+assert(altDrift < 2.0, "Altitude drift > 2m  - trim not holding");
+assert(vDrift < 0.5, "Airspeed drift > 0.5 m/s  - trim not holding");
 assert(phiMax < 0.01, "Unexpected roll");
 assert(psiMax < 0.01, "Unexpected yaw");
 

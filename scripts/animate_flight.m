@@ -40,11 +40,17 @@ function fig = animate_flight(results, options)
     psi = results.psi(idx);
     airspeed = results.V(idx);
     hasControls = isfield(results, "controls") && size(results.controls, 2) >= length(results.t);
+    hasCommands = isfield(results, "commands") && size(results.commands, 2) >= length(results.t);
     if hasControls
         de = rad2deg(results.controls(1, idx));
         da = rad2deg(results.controls(2, idx));
         dr = rad2deg(results.controls(3, idx));
         thrust = results.controls(4, idx);
+    end
+    if hasCommands
+        de_cmd = rad2deg(results.commands(1, idx));
+        da_cmd = rad2deg(results.commands(2, idx));
+        dr_cmd = rad2deg(results.commands(3, idx));
     end
 
     %% Bounding box for axis limits
@@ -68,7 +74,7 @@ function fig = animate_flight(results, options)
     fig = figure("Name", "6-DOF UAV Flight Animation", ...
         "Position", [50 50 1600 850], "Color", [0.15 0.15 0.2]);
 
-    % 3D axes — left side, leave room at bottom for controls
+    % 3D axes  - left side, leave room at bottom for controls
     ax = axes(fig, "Position", [0.03 0.18 0.52 0.77]);
     hold(ax, "on"); grid(ax, "on");
     xlabel(ax, "North (m)"); ylabel(ax, "East (m)"); zlabel(ax, "Altitude (m)");
@@ -165,11 +171,19 @@ function fig = animate_flight(results, options)
         "Color", metricColor, "XColor", "w", "YColor", "w", "FontSize", 8);
     hold(ax4, "on"); grid(ax4, "on");
     if hasControls
-        plot(ax4, t, de, "c", "LineWidth", 1);
-        plot(ax4, t, da, "m", "LineWidth", 1);
-        plot(ax4, t, dr, "y", "LineWidth", 1);
+        % Post-actuator (actual surface position) - solid lines
+        plot(ax4, t, de, "c", "LineWidth", 1.2);
+        plot(ax4, t, da, "m", "LineWidth", 1.2);
+        plot(ax4, t, dr, "y", "LineWidth", 1.2);
+        % Pre-actuator (PID command signal) - dashed, faded
+        if hasCommands
+            plot(ax4, t, de_cmd, "c--", "LineWidth", 0.7);
+            plot(ax4, t, da_cmd, "m--", "LineWidth", 0.7);
+            plot(ax4, t, dr_cmd, "y--", "LineWidth", 0.7);
+        end
         ylabel(ax4, "Ctrl (°)");
-        legend(ax4, "\delta_e", "\delta_a", "\delta_r", "TextColor", "w", "FontSize", 7, ...
+        legend(ax4, "\delta_e", "\delta_a", "\delta_r", "cmd", ...
+            "TextColor", "w", "FontSize", 7, ...
             "Location", "northeast", "Color", [0.25 0.25 0.3]);
     else
         plot(ax4, t, xN, "c", "LineWidth", 1);

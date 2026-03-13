@@ -8,7 +8,7 @@ projRoot = fileparts(fileparts(mfilename('fullpath')));
 addpath(fullfile(projRoot, "scripts"));
 run(fullfile(projRoot, "scripts", "init_params.m"));
 
-%% Test 1: Single waypoint — fly to and loiter
+%% Test 1: Single waypoint  - fly to and loiter
 fprintf("=== Test 1: Single waypoint ===\n");
 clear trimState controlFunc results;
 trimState = trim_solver(params, params.U0, params.alt0);

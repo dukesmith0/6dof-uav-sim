@@ -8,7 +8,7 @@ mass = 4.5;
 g = 9.80665;
 W = mass*g;
 
-%% Test 1: Level flight (no rotation) — gravity should be [0; 0; W]
+%% Test 1: Level flight (no rotation)  - gravity should be [0; 0; W]
 quat = [1; 0; 0; 0];  % identity quaternion
 F = gravityNed(mass, quat, g);
 assert(abs(F(1)) < 1e-10, "Level: Fx should be 0");
@@ -16,7 +16,7 @@ assert(abs(F(2)) < 1e-10, "Level: Fy should be 0");
 assert(abs(F(3) - W) < 1e-10, "Level: Fz should be m*g");
 fprintf("Level flight: F = [%.4f, %.4f, %.4f] N (OK)\n", F);
 
-%% Test 2: 90-deg pitch up — gravity should be [-W; 0; 0]
+%% Test 2: 90-deg pitch up  - gravity should be [-W; 0; 0]
 theta = pi/2;
 quat = [cos(theta/2); 0; sin(theta/2); 0];  % pitch-up quaternion
 F = gravityNed(mass, quat, g);
@@ -25,7 +25,7 @@ assert(abs(F(2)) < 1e-10, "Pitch up: Fy should be 0");
 assert(abs(F(3)) < 1e-6, "Pitch up: Fz should be ~0");
 fprintf("90-deg pitch up: F = [%.4f, %.4f, %.4f] N (OK)\n", F);
 
-%% Test 3: Small pitch (2.7 deg) — Fx should be -W*sin(theta), Fz should be W*cos(theta)
+%% Test 3: Small pitch (2.7 deg)  - Fx should be -W*sin(theta), Fz should be W*cos(theta)
 theta = deg2rad(2.7);
 quat = [cos(theta/2); 0; sin(theta/2); 0];
 F = gravityNed(mass, quat, g);

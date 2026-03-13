@@ -111,7 +111,7 @@ function commands = waypoint_guidance(waypoints, options)
                 wpIdx = wpIdx + 1;
             else
                 loitering = true;
-                fprintf("  Waypoint %d reached — entering loiter orbit (R=%.0fm)\n", ...
+                fprintf("  Waypoint %d reached  - entering loiter orbit (R=%.0fm)\n", ...
                     wpIdx, options.LoiterRadius);
             end
         end

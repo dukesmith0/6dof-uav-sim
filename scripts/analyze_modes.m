@@ -66,7 +66,7 @@ function modes = analyze_modes(linModel, params)
     qS = qBar*params.S;
 
     % Dimensional stability derivatives for approximations
-    % Zu ≈ -qS*(CLa + CD0)/(m*V) — but we use the A matrix directly
+    % Zu ≈ -qS*(CLa + CD0)/(m*V)  - but we use the A matrix directly
     Alon = linModel.Alon;  % [u, w, q, theta]
 
     % Short period approximation (Nelson Eq 5.44):
@@ -111,7 +111,7 @@ function modes = analyze_modes(linModel, params)
     modes.rollSubsidence.approxEig = Lp_approx;
 
     % Spiral approximation: lambda ≈ (Lβ*Nr - Lr*Nβ)/Lβ (simplified)
-    %   Not as clean — skip closed-form, just report the eigenvalue
+    %   Not as clean  - skip closed-form, just report the eigenvalue
 
     %% Print summary
     fprintf("\n========== Dynamic Mode Analysis ==========\n");

@@ -5,7 +5,7 @@ projRoot = fileparts(fileparts(mfilename('fullpath')));
 addpath(fullfile(projRoot, "scripts"));
 run(fullfile(projRoot, "scripts", "init_params.m"));
 
-%% Test 1: Free fall (no aero, no thrust) — should accelerate at g downward
+%% Test 1: Free fall (no aero, no thrust)  - should accelerate at g downward
 % Initial state: hovering at 100m, no velocity, level attitude
 state0 = [0; 0; 0;      % u,v,w
            0; 0; 0;      % p,q,r
@@ -27,7 +27,7 @@ fprintf("Free fall: dw = %.4f m/s^2 (g = %.4f) (OK)\n", xdot(3), params.g);
 % NED velocity should be [0; 0; +g*dt] direction (falling = positive xD)
 fprintf("Free fall: dxD = %.4f m/s (should be 0 at t=0) (OK)\n", xdot(13));
 
-%% Test 2: Integrate free fall for 1 second — check z = -0.5*g*t^2
+%% Test 2: Integrate free fall for 1 second  - check z = -0.5*g*t^2
 dt = 0.001;
 tEnd = 1.0;
 nSteps = round(tEnd/dt);
@@ -55,7 +55,7 @@ quatNorm = norm(state(7:10));
 assert(abs(quatNorm - 1.0) < 1e-3, "Quaternion norm drift > 0.001");
 fprintf("Quaternion norm after 1s: %.6f (OK)\n", quatNorm);
 
-%% Test 4: Pure pitching moment — should produce pitch rate
+%% Test 4: Pure pitching moment  - should produce pitch rate
 state0_pitch = [params.U0; 0; 0;  % flying forward
                 0; 0; 0;           % no rates
                 1; 0; 0; 0;        % level

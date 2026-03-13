@@ -52,7 +52,7 @@ phugoidReal = real(eigLon(phIdx));
 if all(phugoidReal < 0)
     fprintf("  Phugoid stable (OK)\n");
 else
-    fprintf("  Phugoid lightly unstable (sigma=%.4f) — common in open loop\n", ...
+    fprintf("  Phugoid lightly unstable (sigma=%.4f)  - common in open loop\n", ...
         max(phugoidReal));
     assert(all(phugoidReal < 0.1), ...
         "Phugoid should not be strongly unstable (sigma < 0.1)");
@@ -78,12 +78,12 @@ fprintf("  1 oscillatory mode (dutch roll) found (OK)\n");
 fprintf("\n--- Physical sign checks ---\n");
 
 % Alon indices: [u(1), w(2), q(3), theta(4)]
-Mq = Alon(3, 3);   % dq_dot/dq — pitch damping
+Mq = Alon(3, 3);   % dq_dot/dq  - pitch damping
 fprintf("  Mq (pitch damping) = %.4f", Mq);
 assert(Mq < 0, "Mq should be negative (pitch damping)");
 fprintf(" < 0 (OK)\n");
 
-% Alon(3,1) is Mu — usually small, check it exists
+% Alon(3,1) is Mu  - usually small, check it exists
 Mu = Alon(3, 1);
 fprintf("  Mu (speed-pitch coupling) = %.4f\n", Mu);
 

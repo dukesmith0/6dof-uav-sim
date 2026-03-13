@@ -45,6 +45,7 @@ t = (0:nSteps)*dt;
 stateHistory = zeros(13, nSteps + 1);
 stateHistory(:, 1) = state;
 controlHistory = zeros(4, nSteps + 1);  % [de, da, dr, thrust]
+cmdHistory = zeros(3, nSteps + 1);     % [de_cmd, da_cmd, dr_cmd] pre-actuator
 
 %% Default control function (hold trim controls)
 if ~exist("controlFunc", "var")
@@ -67,6 +68,11 @@ for k = 1:nSteps
     % Get control inputs
     controls = controlFunc(t(k), currentState);
     controlHistory(:, k) = [controls.de; controls.da; controls.dr; controls.thrust];
+    if isfield(controls, "de_cmd")
+        cmdHistory(:, k) = [controls.de_cmd; controls.da_cmd; controls.dr_cmd];
+    else
+        cmdHistory(:, k) = [controls.de; controls.da; controls.dr];
+    end
 
     % Get gust velocities (held constant over RK4 sub-steps)
     gust = gustFunc(t(k));
@@ -87,11 +93,13 @@ end
 
 % Final control
 controlHistory(:, end) = controlHistory(:, end - 1);
+cmdHistory(:, end) = cmdHistory(:, end - 1);
 
 %% Pack results
 results.t = t;
 results.state = stateHistory;
 results.controls = controlHistory;
+results.commands = cmdHistory;        % pre-actuator PID commands
 
 % Extract commonly used quantities
 results.u = stateHistory(1, :);

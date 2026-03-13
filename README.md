@@ -4,16 +4,16 @@ A full 6-degree-of-freedom rigid body flight dynamics simulator for a fixed-wing
 
 ## Features
 
-- **6-DOF Rigid Body EOM** — Quaternion-based equations of motion with flat-earth assumption
-- **Stability-Derivative Aero Model** — Full longitudinal + lateral-directional aerodynamics (Nelson/Cessna 172 data)
-- **Trim Solver** — `fsolve`-based trim for angle of attack, elevator, and thrust at any airspeed/altitude
-- **Linearization & Mode Analysis** — Numerical perturbation Jacobians, eigenvalue extraction, identification of short period, phugoid, dutch roll, roll subsidence, spiral modes
-- **7-Loop Cascaded PID Autopilot** — Altitude hold, heading hold, speed hold with back-calculation anti-windup, derivative-on-measurement, command prefiltering
-- **Waypoint Guidance** — Multi-waypoint navigation with arrival detection and loiter orbit at final waypoint
-- **3D Flight Animation** — Interactive playback with play/pause, speed control, timeline scrubbing, drone tracking, and real-time flight metrics panel
-- **Dryden Wind Gust Model** — Band-limited filtered noise for turbulence simulation
-- **Monte Carlo Analysis** — N-run gust sensitivity with statistical summaries
-- **Stability Sweep** — Eigenvalue locus and damping ratio vs airspeed plots
+- **6-DOF Rigid Body EOM** - Quaternion-based equations of motion with flat-earth assumption
+- **Stability-Derivative Aero Model** - Full longitudinal + lateral-directional aerodynamics (Nelson/Cessna 172 data)
+- **Trim Solver** - `fsolve`-based trim for angle of attack, elevator, and thrust at any airspeed/altitude
+- **Linearization & Mode Analysis** - Numerical perturbation Jacobians, eigenvalue extraction, identification of short period, phugoid, dutch roll, roll subsidence, spiral modes
+- **7-Loop Cascaded PID Autopilot** - Altitude hold, heading hold, speed hold with back-calculation anti-windup, derivative-on-measurement, command prefiltering, and first-order actuator dynamics with rate limiting
+- **Waypoint Guidance** - Multi-waypoint navigation with arrival detection and loiter orbit at final waypoint
+- **3D Flight Animation** - Interactive playback with play/pause, speed control, timeline scrubbing, drone tracking, and real-time flight metrics panel
+- **Dryden Wind Gust Model** - Band-limited filtered noise for turbulence simulation
+- **Monte Carlo Analysis** - N-run gust sensitivity with statistical summaries
+- **Stability Sweep** - Eigenvalue locus and damping ratio vs airspeed plots
 
 ## Setup
 
@@ -69,15 +69,15 @@ run("scripts/init_params.m");
 mcResults = monte_carlo(params, 100, [0.5 1.0 2.0]);  % 100 runs × 3 gust levels
 ```
 
-### Waypoint navigation
+### Waypoint navigation with loiter
 
 ```matlab
 run("scripts/init_params.m");
 trimState = trim_solver(params, params.U0, params.alt0);
 
-% Define waypoints: [North East Altitude]
-waypoints = [500 200 120; 500 800 130; 1000 800 100];
-commands = waypoint_guidance(waypoints, ArrivalRadius=40, LoiterRadius=80);
+% 3 waypoints with loiter orbit at the final waypoint
+waypoints = [300 200 110; 300 600 120; 600 600 100];
+commands = waypoint_guidance(waypoints, ArrivalRadius=40, LoiterRadius=100);
 
 controlFunc = autopilot(trimState, params, commands);
 params.t_end = 200;
@@ -172,7 +172,7 @@ data/              Saved parameters and results
 | +50m altitude step | Steady-state error | 0.00 m |
 | | Overshoot | 6.4% |
 | | Settling time (2m band) | 24 s |
-| | Max elevator | 2.88° |
+| | Max elevator | 3.5° |
 | | Max climb rate | 3.9 m/s |
 | +30° heading change | Steady-state error | 0.03° |
 | | Overshoot | 6.5% |

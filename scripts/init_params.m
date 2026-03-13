@@ -45,21 +45,21 @@ params.q_bar0   = 0.5 * params.rho0 * params.U0^2;  % [Pa] dynamic pressure
 
 % Lift coefficients
 params.CL0     =  0.28;       % zero-alpha lift coefficient
-params.CLa     =  4.44;       % dCL/dalpha [1/rad] — Nelson Table B.1
-params.CLq     =  3.80;       % dCL/dq_hat [1/rad] — Nelson Eq 3.65
+params.CLa     =  4.44;       % dCL/dalpha [1/rad]  - Nelson Table B.1
+params.CLq     =  3.80;       % dCL/dq_hat [1/rad]  - Nelson Eq 3.65
 params.CLde    =  0.355;      % dCL/d(delta_e) [1/rad]
 params.CLa_dot =  1.70;       % dCL/d(alpha_dot_hat) [1/rad]
 
 % Drag coefficients (parabolic drag polar)
-params.CD0     =  0.036;      % zero-lift drag — Nelson Table B.1
+params.CD0     =  0.036;      % zero-lift drag  - Nelson Table B.1
 params.CDa     =  0.121;      % dCD/dalpha [1/rad]
 params.K       =  1 / (pi * params.AR * 0.85);  % induced drag factor (e=0.85)
 
 % Pitching moment coefficients
 params.Cm0     =  0.045;      % zero-alpha pitching moment
-params.Cma     = -0.613;      % dCm/dalpha [1/rad] — Nelson Table B.1 (must be < 0 for stability)
-params.Cmq     = -12.4;       % dCm/dq_hat [1/rad] — Nelson Table B.1
-params.Cmde    = -1.122;      % dCm/d(delta_e) [1/rad] — Nelson Table B.1
+params.Cma     = -0.613;      % dCm/dalpha [1/rad]  - Nelson Table B.1 (must be < 0 for stability)
+params.Cmq     = -12.4;       % dCm/dq_hat [1/rad]  - Nelson Table B.1
+params.Cmde    = -1.122;      % dCm/d(delta_e) [1/rad]  - Nelson Table B.1
 params.Cma_dot = -7.27;       % dCm/d(alpha_dot_hat) [1/rad]
 
 %% Lateral-Directional Aerodynamic Derivatives (body axes)
@@ -73,17 +73,17 @@ params.CYda    =  0.0;        % dCY/d(delta_a) [1/rad] (negligible)
 params.CYdr    =  0.187;      % dCY/d(delta_r) [1/rad]
 
 % Rolling moment coefficients
-params.Clb     = -0.089;      % dCl/dbeta [1/rad] — dihedral effect
-params.Clp     = -0.47;       % dCl/dp_hat [1/rad] — roll damping
+params.Clb     = -0.089;      % dCl/dbeta [1/rad]  - dihedral effect
+params.Clp     = -0.47;       % dCl/dp_hat [1/rad]  - roll damping
 params.Clr     =  0.096;      % dCl/dr_hat [1/rad]
 params.Clda    = -0.178;      % dCl/d(delta_a) [1/rad]
 params.Cldr    =  0.0147;     % dCl/d(delta_r) [1/rad]
 
 % Yawing moment coefficients
-params.Cnb     =  0.065;      % dCn/dbeta [1/rad] — weathervane stability (must be > 0)
+params.Cnb     =  0.065;      % dCn/dbeta [1/rad]  - weathervane stability (must be > 0)
 params.Cnp     = -0.030;      % dCn/dp_hat [1/rad]
-params.Cnr     = -0.099;      % dCn/dr_hat [1/rad] — yaw damping
-params.Cnda    = -0.053;      % dCn/d(delta_a) [1/rad] — adverse yaw
+params.Cnr     = -0.099;      % dCn/dr_hat [1/rad]  - yaw damping
+params.Cnda    = -0.053;      % dCn/d(delta_a) [1/rad]  - adverse yaw
 params.Cndr    = -0.0657;     % dCn/d(delta_r) [1/rad]
 
 %% Control Surface Limits
@@ -96,7 +96,7 @@ params.T_max   = 15.0;        % [N]   maximum thrust
 params.T_idle  = 0.5;         % [N]   idle thrust
 % Thrust acts along body x-axis through CG (no moment arm)
 
-%% Initial Conditions (straight and level trim — overridden by trim_solver)
+%% Initial Conditions (straight and level trim  - overridden by trim_solver)
 params.x0      = [0; 0; -params.alt0];  % [m] NED position (z is negative up)
 params.V0      = params.U0;              % [m/s] initial airspeed
 params.phi0    = 0;                      % [rad] initial roll
